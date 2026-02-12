@@ -1,0 +1,28 @@
+package learningJavaGraphics;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+
+public class DrawPanel extends JPanel implements ActionListener {
+
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		// TODO Auto-generated method stub
+
+	}
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		JFrame mainWindow = new JFrame();
+		mainWindow.setTitle("Pie Charts can be misleading. Bar Charts are better.");
+		mainWindow.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		DrawPanel dPanel = new DrawPanel();
+		mainWindow.setContentPane(dP);
+		mainWindow.setSize(615,615);
+		mainWindow.setVisible(true);
+	}
+
+}

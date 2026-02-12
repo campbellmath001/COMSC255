@@ -1,0 +1,31 @@
+
+@SuppressWarnings("serial")
+public class Guess {
+	private int guess = (int) (Math.floor(7*Math.random()) + 1);
+	
+	public void checkGuess(String userGuess) throws GuessNotWholeNumberException {
+		int intGuess;
+		
+		try {
+			intGuess = Integer.parseInt(userGuess);
+		}
+		catch (NumberFormatException e) {
+			throw new GuessNotWholeNumberException();
+		}
+		
+		
+		
+	}
+	
+	//guess exception types
+	
+	public class GuessNotWholeNumberException extends Exception {
+		public GuessNotWholeNumberException() {
+			super("Guess was not an integer!");
+		}
+	}
+	
+	public class GuessOutofRangeException extends Exception {
+		
+	}
+}

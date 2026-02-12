@@ -1,0 +1,39 @@
+
+@SuppressWarnings("serial")
+public class Validate {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+	//custom exceptions defined as subclasses
+	//static because they do not refer to instance references
+	static class IdNotAWholeNumberException extends Exception {
+		public IdNotAWholeNumberException() {
+			super("input id is not a whole number");
+		}
+	}
+	
+	static class IdOutOfRangeException extends Exception {
+		public IdOutOfRangeException() {
+			super("Input id is not in range 1 to 999");
+		}
+	}
+	
+	//a RuntimeExceptoin is unchecked
+	static class NotSpecifiedExcpetion extends RuntimeException {
+		public NotSpecifiedExcpetion() {
+			super("Empty String");
+		}
+	}
+	
+	static class NotAlphabeticException extends RuntimeException {
+		public NotAlphabeticException() {
+			super("Enter Alphabetic characters only");
+		}
+	}
+	
+	
+	
+
+}

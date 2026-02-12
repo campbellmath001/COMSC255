@@ -1,0 +1,138 @@
+package learningJavaGraphics;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
+@SuppressWarnings("serial")
+public class PieChart extends JPanel implements ActionListener {
+	protected double[] amounts;
+	protected String[] labels;
+	
+	protected ChartPanel chart;
+	
+	protected InputPanel input;
+	
+	PieChart(double[] amounts, String[] labels){
+		
+		setLayout(new BorderLayout());
+		this.amounts = amounts;
+		this.labels = labels;
+		
+		this.chart = new ChartPanel(this);
+		this.input = new InputPanel(this);
+		
+		add(chart, BorderLayout.CENTER);
+		add(input, BorderLayout.SOUTH);
+		
+	}
+
+protected class ChartPanel extends JPanel {
+		protected PieChart dataContainer;
+		
+		protected double[] amounts;
+		
+		protected double[] percents;
+		
+		protected double total;
+		
+		
+		ChartPanel(PieChart dataContainer){
+			setBackground(Color.BLUE);
+			this.dataContainer = dataContainer;
+			this.update();
+		}
+		
+		public void update() {
+			amounts = dataContainer.amounts;
+			total = 0;
+			
+			for(double d : amounts) {
+				total = total + d;
+			}
+			
+			percents = new double[amounts.length];
+			
+			for(int i = 0; i < percents.length; i ++) {
+				percents[i] = amounts[i]/total;
+			}
+		}
+		
+		@Override
+		protected void paintComponent(Graphics g) {
+			super.paintComponent(g);
+			//update data and computations
+			this.update();
+			
+			int midX = (int)getWidth()/2;
+			int midY = (int)getHeight()/2;
+			int offset = (int)(Math.min(midX, midY)/5);
+			int radius = (int)(Math.min(midX, midY)/2);
+			
+			//g.setColor(Color.ORANGE);
+			g.setColor(Color.orange);
+			g.drawOval(midX - 2*radius, midY - radius, 2*radius, 2*radius);
+			//g.drawRect(midX - radius, midY - radius, 2*radius, 2*radius);
+			
+			for(int i = 0; i < dataContainer.labels.length; i++) {
+				g.drawString(dataContainer.labels[i], midX + offset , midY - radius + (i)*offset);
+				g.drawRect(midX + offset, midY - radius + (i)*offset + 3, offset, (int)(offset/2));
+				g.drawString(Double.toString(amounts[i]), midX + 2*offset, midY - radius + (i)*offset + 3);
+				g.drawString(Double.toString(amounts[i])+"%", midX + 2*offset, midY - radius + (i+1)*offset + 3);
+			}
+			
+		}
+	}
+	
+	
+	protected class InputPanel extends JPanel {
+		public JButton resetButton;
+		public JTextField inputField;
+		
+		InputPanel(PieChart listener){
+			setBackground(Color.GRAY);
+			setLayout(new BorderLayout());
+			JButton resetButton = new JButton("Redraw");
+			resetButton.addActionListener(listener);
+			add(resetButton, BorderLayout.NORTH);
+			add(new JLabel("Enter # of offices, [office, sales amount]"), BorderLayout.WEST);
+			JTextField inputField = new JTextField(15); 
+			add(inputField, BorderLayout.SOUTH);
+		}
+		@Override
+		protected void paintComponent(Graphics g) {
+			// TODO Auto-generated method stub
+			super.paintComponent(g);
+		}
+	}
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		chart.setBackground(Color.red);
+	}
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		// make a JFRAME and put a testpanel in it 
+		double[] sales = {20, 30, 40, 10};
+		String[] offices = {"North", "South", "East", "West"};
+		
+		
+		JFrame mainWindow = new JFrame();
+		mainWindow.setTitle("Pie Charts can be misleading.");
+		mainWindow.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		PieChart piePanel = new PieChart(sales, offices);
+		mainWindow.setContentPane(piePanel);
+		//piePanel.repaint();
+		mainWindow.setSize(615,615);
+		mainWindow.setVisible(true);
+	}
+
+}

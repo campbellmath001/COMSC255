@@ -1,0 +1,21 @@
+INDEX VERSION 1.134+/home/michael/eclipse-workspace/.metadata/.plugins/org.eclipse.jdt.core
+4114013367.index
+820456057.index
+800452396.index
+1865797976.index
+3318541164.index
+355012002.index
+3034998280.index
+1796149482.index
+3909016902.index
+1913176527.index
+1695012535.index
+1777817474.index
+2693195330.index
+3909461879.index
+1703210983.index
+1931961972.index
+197579528.index
+3091762686.index
+2055901506.index
+432181145.index

@@ -1,0 +1,56 @@
+
+@SuppressWarnings("serial")
+public class Guess {
+	private int guess = (int) (Math.floor(7*Math.random()) + 1);
+	
+	public void checkGuess(String userGuess) throws GuessNotWholeNumberException, GuessOutofRangeException, GuessTooBigException, GuessTooSmallException {
+		int intGuess;
+		
+		try {
+			intGuess = Integer.parseInt(userGuess.trim());
+		}
+		catch (NumberFormatException e) {
+			throw new GuessNotWholeNumberException();
+		}
+		
+		if (intGuess < 1 || intGuess > 7) {
+			throw new GuessOutofRangeException();
+		}
+		
+		if (intGuess < this.guess) {
+			throw new GuessTooSmallException(userGuess.trim());
+		}
+		
+		if (intGuess > this.guess) {
+			throw new GuessTooBigException(userGuess.trim());
+		}
+		
+		
+	}
+	
+	//guess exception types
+	
+	public class GuessNotWholeNumberException extends Exception {
+		public GuessNotWholeNumberException() {
+			super("Guess was not an integer!");
+		}
+	}
+	
+	public class GuessOutofRangeException extends Exception {
+		public GuessOutofRangeException() {
+			super("Guess should be between 1 and 7");
+		}
+	}
+	
+	public class GuessTooBigException extends Exception {
+		public GuessTooBigException(String guess) {
+			super("Guess was too big: " + guess);
+		}
+	}
+	
+	public class GuessTooSmallException extends Exception {
+		public GuessTooSmallException(String guess) {
+			super("Guess was too big: " + guess);
+		}
+	}
+}

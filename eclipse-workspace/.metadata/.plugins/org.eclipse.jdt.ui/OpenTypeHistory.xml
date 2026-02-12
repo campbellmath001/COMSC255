@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<typeInfoHistroy>
+    <typeInfo handle="=Student/src&lt;{Student.java[Student" modifiers="1" timestamp="1751793716094"/>
+    <typeInfo handle="=Employee/src&lt;{Employee.java[Employee" modifiers="1025" timestamp="1752464704990"/>
+    <typeInfo handle="=GUIMessage/\/usr\/lib\/jvm\/jdk-24.0.1-oracle-x64\/lib\/jrt-fs.jar`java.desktop=/javadoc_location=/https:\/\/docs.oracle.com\/en\/java\/javase\/24\/docs\/api\/=/=/module=/true=/&lt;javax.swing(JFrame.class[JFrame" modifiers="33" timestamp="1741159425000"/>
+    <typeInfo handle="=GUICalculator/\/usr\/lib\/jvm\/jdk-24.0.1-oracle-x64\/lib\/jrt-fs.jar`java.desktop=/javadoc_location=/https:\/\/docs.oracle.com\/en\/java\/javase\/24\/docs\/api\/=/=/module=/true=/&lt;javax.swing(JPanel.class[JPanel" modifiers="33" timestamp="1741159425000"/>
+    <typeInfo handle="=GUIMessage/\/usr\/lib\/jvm\/jdk-24.0.1-oracle-x64\/lib\/jrt-fs.jar`java.desktop=/javadoc_location=/https:\/\/docs.oracle.com\/en\/java\/javase\/24\/docs\/api\/=/=/module=/true=/&lt;java.awt.event(ActionListener.class[ActionListener" modifiers="1537" timestamp="1741159425000"/>
+</typeInfoHistroy>

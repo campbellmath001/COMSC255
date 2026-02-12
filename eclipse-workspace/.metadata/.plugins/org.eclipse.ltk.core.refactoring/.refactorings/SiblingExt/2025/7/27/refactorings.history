@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;TestSibling&apos; to &apos;TestSiblingExt&apos;&#x0A;- Original project: &apos;SiblingExt&apos;&#x0A;- Original element: &apos;TestSibling&apos;&#x0A;- Renamed element: &apos;TestSiblingExt&apos;&#x0A;- Update references to refactored element&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;TestSibling&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src&lt;{TestSibling.java[TestSibling" matchStrategy="1" name="TestSiblingExt" qualified="false" references="true" similarDeclarations="false" stamp="1751339714651" textual="false" version="1.0"/>
+</session>

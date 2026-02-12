@@ -1,0 +1,58 @@
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
+public class CalculatorPanel extends JPanel implements ActionListener {
+	//input 1 panel
+	private JPanel inPanel1 = new JPanel();
+	private JLabel inLabel1 = new JLabel("Number 1: ");
+	private JTextField inField1 = new JTextField(10);
+	
+	//input 2 panel
+	private JPanel inPanel2 = new JPanel();
+	private JLabel inLabel2 = new JLabel("Number 2: ");
+	private JTextField inField2 = new JTextField(10);
+
+	//results panel
+	private JPanel resultPanel = new JPanel();
+	private JLabel resultLabel = new JLabel("Result: ");
+	private JTextField resultField = new JTextField(10);
+	
+	//button panel
+	private JButton addButton = new JButton("Add");
+	private JButton subButton = new JButton("Subtract");
+	private JButton multButton = new JButton("Multiply");
+	private JButton divButton = new JButton("Divide");
+	private JButton clearButton = new JButton("Clear");
+	
+	public CalculatorPanel() {
+		this.setLayout(new GridLayout(4,1));
+		
+	}
+	
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		// TODO Auto-generated method stub
+
+	}
+
+	public static void main(String[] args) {
+		// create a JFRAME and put a calculator panel in it
+		JFrame mainWindow = new JFrame();
+		mainWindow.setTitle("GUI Calculator");
+		mainWindow.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		
+		mainWindow.setContentPane(new CalculatorPanel());
+		
+		mainWindow.setVisible(true);
+		
+		
+	}
+
+}

@@ -1,0 +1,60 @@
+package learningJavaGraphics;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+
+@SuppressWarnings("serial")
+public class DrawPanel extends JPanel implements ActionListener {
+	String pictureType = "Happy";
+	picturePanel pPanel;
+	buttonPanel bPanel;
+	
+	public DrawPanel(){
+		
+	}
+	protected class picturePanel extends JPanel {
+		JButton happy, sad, picture;
+		
+		picturePanel(DrawPanel listener){
+			happy = new JButton("Happy");
+			happy.addActionListener(listener);
+			this.add(happy);
+			
+			sad = new JButton("Sad");
+			sad.addActionListener(listener);
+			this.add(sad);
+			
+			picture = new Jbutton("Picture");
+			picture.addActionListener(listener);
+			this.add(picture);
+		}
+	}
+	
+	protected class buttonPanel extends JPanel {
+		buttonPanel(DrawPanel p){
+			
+		}
+	}
+	
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		// TODO Auto-generated method stub
+
+	}
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		JFrame mainWindow = new JFrame();
+		mainWindow.setTitle("learning to draw");
+		mainWindow.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		DrawPanel dPanel = new DrawPanel();
+		mainWindow.setContentPane(dPanel);
+		mainWindow.setSize(615,615);
+		mainWindow.setVisible(true);
+	}
+
+}

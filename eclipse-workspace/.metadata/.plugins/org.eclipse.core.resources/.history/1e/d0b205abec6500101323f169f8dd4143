@@ -1,0 +1,58 @@
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+
+public class GuessPanel extends JPanel implements ActionListener {
+	//move all the initializations to the constructor!!!
+	private JPanel guessPanel = new JPanel();
+	private JLabel guessLabel1 = new JLabel("Guess a number between 1 and 7: ");
+	private JTextField guessField = new JTextField(2);
+	private JLabel guessLabel2 = new JLabel("Press enter to guess.");
+	
+	private JPanel textPanel = new JPanel();
+	private JTextArea textArea = new JTextArea(10,40);
+	
+	private JPanel statsPanel = new JPanel();
+	private JLabel gamesPlayedLabel = new JLabel("Number of Games: 1");
+	private JLabel guessesMadeLabel = new JLabel("Guesses made: 0");
+	private JLabel avgGuessesLabel = new JLabel("Average Guesses per Game: 0");
+	private JButton resetButton = new JButton("Reset");
+	
+	private Guess guess;
+	
+	private int gamesPlayed;
+	
+	private int guessesMade;
+	
+	private double avgGuessPerGame;
+	
+	public GuessPanel() {
+		//start first game
+		guess = new Guess();
+		
+		this.setLayout(new GridLayout(2,1));
+		
+	}
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		
+		
+	}
+	
+	public static void main(String[] args) {
+		// make a JFRAME and put a guesspanel in it 
+		JFrame mainWindow = new JFrame();
+		mainWindow.setTitle("Guessing Game GUI");
+		mainWindow.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		mainWindow.setContentPane(new GuessPanel());
+		mainWindow.setSize(600,300);
+		mainWindow.setVisible(true);
+	}
+}

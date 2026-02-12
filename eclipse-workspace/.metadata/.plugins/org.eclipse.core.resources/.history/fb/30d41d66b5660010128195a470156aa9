@@ -1,0 +1,20 @@
+import java.awt.Graphics;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+
+public class testPanel extends JPanel {
+	protected void paintComponent(Graphics g) {
+		super(g);
+	}
+	public static void main(String[] args) {
+		// make a JFRAME and put a guesspanel in it 
+		JFrame mainWindow = new JFrame();
+		mainWindow.setTitle("Guessing Game GUI");
+		mainWindow.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		mainWindow.setContentPane(new testPanel());
+		mainWindow.setSize(600,300);
+		mainWindow.setVisible(true);
+	}
+
+}

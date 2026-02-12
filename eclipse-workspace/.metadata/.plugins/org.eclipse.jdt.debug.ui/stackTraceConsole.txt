@@ -1,0 +1,4 @@
+//get decimals from user
+		in = JOptionPane.showInputDialog("Enter a number:");
+		//convert input to a double
+		n1 = Double.parseDouble(in);

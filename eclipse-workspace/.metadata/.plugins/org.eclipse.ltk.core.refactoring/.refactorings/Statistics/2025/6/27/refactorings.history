@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy 2 elements to &apos;StringTokenizer/src&apos;&#x0A;- Original project: &apos;Statistics&apos;&#x0A;- Destination element: &apos;StringTokenizer/src&apos;&#x0A;- Original elements:&#x0A;     Statistics.java&#x0A;     TestStatistics.java" description="Copy compilation units" destination="=StringTokenizer/src" element1="/src&lt;{Statistics.java" element2="/src&lt;{TestStatistics.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1751167786758" units="2" version="1.0"/>
+</session>
